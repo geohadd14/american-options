@@ -16,9 +16,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from american_options.black_scholes import put_price
-from american_options.lsm import exercise_boundary, fit_exercise_rule, price_american, simulate_paths
-from american_options.tree import tree_price
+from longstaff_schwartz.black_scholes import put_price
+from longstaff_schwartz.lsm import exercise_boundary, fit_exercise_rule, price_american, simulate_paths
+from longstaff_schwartz.tree import tree_price
 
 NAVY, TEAL, ORANGE, RED, GREY = "#264653", "#2a9d8f", "#f4a261", "#e76f51", "#8d99ae"
 

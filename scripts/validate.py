@@ -7,9 +7,9 @@ K = 40, r = 6%, 50 exercise dates per year, 100,000 paths, degree 3 power basis.
 
 import numpy as np
 
-from american_options.black_scholes import put_price
-from american_options.lsm import price_american
-from american_options.tree import tree_price
+from longstaff_schwartz.black_scholes import put_price
+from longstaff_schwartz.lsm import price_american
+from longstaff_schwartz.tree import tree_price
 
 K, R = 40.0, 0.06
 

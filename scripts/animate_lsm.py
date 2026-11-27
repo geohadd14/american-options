@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
-from american_options.lsm import basis, payoff, simulate_paths
+from longstaff_schwartz.lsm import basis, payoff, simulate_paths
 
 NAVY, TEAL, ORANGE, RED, SAND = "#264653", "#2a9d8f", "#f4a261", "#e76f51", "#e9c46a"
 

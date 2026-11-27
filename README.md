@@ -146,7 +146,7 @@ price                   = mean(cash flow * e^(-r * dt))
 ## Layout
 
 ```
-src/american_options/   lsm.py (the pricer), tree.py (the reference), black_scholes.py
+src/longstaff_schwartz/ lsm.py (the pricer), tree.py (the reference), black_scholes.py
 tests/                  16 checks
 scripts/                the validation table, the figure and the animation
 figures/                the images shown here
@@ -163,7 +163,7 @@ python scripts/animate_lsm.py        # figures/lsm_backward.gif
 ```
 
 ```python
-from american_options.lsm import price_american
+from longstaff_schwartz import price_american
 
 res = price_american(S0=36, K=40, T=1, r=0.06, sigma=0.2, kind="put")
 res.out_of_sample.price      # about 4.47
