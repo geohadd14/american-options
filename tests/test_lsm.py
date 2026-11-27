@@ -8,9 +8,9 @@ estimator has a known bias. Every test fixes its seed.
 import numpy as np
 import pytest
 
-import black_scholes as bs
-from lsm import apply_exercise_rule, fit_exercise_rule, price_american
-from tree import tree_price
+import american_options.black_scholes as bs
+from american_options.lsm import apply_exercise_rule, fit_exercise_rule, price_american
+from american_options.tree import tree_price
 
 K, R = 40.0, 0.06
 

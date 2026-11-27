@@ -11,7 +11,7 @@ alive than the S - K you get by exercising it. For a put it is the opposite. Dee
 in the money, exercising early can be the right move, but nobody gives you the
 rule for when. I wanted a pricer that tells me.
 
-![The backward pass, one exercise date per frame](lsm_backward.gif)
+![The backward pass, one exercise date per frame](figures/lsm_backward.gif)
 
 Each frame is one date, walking back from expiry. The green dots are what holding
 on paid on each simulated path, the dark curve is a regression through them (the
@@ -33,7 +33,7 @@ so waiting is worth more.
 > [!IMPORTANT]
 > Checked on all 20 put cases of the original paper: every price lands within
 > about one standard error of a binomial tree exercising on the same dates.
-> Largest gap 0.012, against a standard error of 0.023. `python validate.py`
+> Largest gap 0.012, against a standard error of 0.023. `python scripts/validate.py`
 > rebuilds the table.
 
 ## How it works
@@ -62,7 +62,7 @@ A simulated path only knows its own future, not the average over every future
 starting from the same spot. The trick is to use the other paths: on each date,
 the regression across all in-the-money paths estimates the value of waiting.
 
-![LSM price against path count, and the exercise boundary](lsm.png)
+![LSM price against path count, and the exercise boundary](figures/lsm.png)
 
 I price it twice. **In-sample**, the same paths fit the regressions and get
 priced, which flatters the rule a little. **Out-of-sample**, the fitted rule runs
@@ -143,18 +143,27 @@ price                   = mean(cash flow * e^(-r * dt))
 
 </details>
 
+## Layout
+
+```
+src/american_options/   lsm.py (the pricer), tree.py (the reference), black_scholes.py
+tests/                  16 checks
+scripts/                the validation table, the figure and the animation
+figures/                the images shown here
+```
+
 ## Run it
 
 ```bash
-pip install -r requirements.txt
-python -m pytest -q          # 16 checks
-python validate.py           # the 20 case table
-python plot_lsm.py           # lsm.png
-python animate_lsm.py        # lsm_backward.gif
+pip install -e ".[test]"
+python -m pytest -q                  # 16 checks
+python scripts/validate.py           # the 20 case table
+python scripts/plot_lsm.py           # figures/lsm.png
+python scripts/animate_lsm.py        # figures/lsm_backward.gif
 ```
 
 ```python
-from lsm import price_american
+from american_options.lsm import price_american
 
 res = price_american(S0=36, K=40, T=1, r=0.06, sigma=0.2, kind="put")
 res.out_of_sample.price      # about 4.47

@@ -1,6 +1,6 @@
 """Two panels for the README.
 
-    python plot_lsm.py    writes lsm.png
+    python scripts/plot_lsm.py    writes figures/lsm.png
 
 Left: in-sample and out-of-sample prices against path count, with 95% bands, next to
 the tree price of the same Bermudan put and the European price.
@@ -8,15 +8,17 @@ Right: the exercise boundary read off the fitted regressions, the spot below whi
 the put is exercised at each date.
 """
 
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from black_scholes import put_price
-from lsm import exercise_boundary, fit_exercise_rule, price_american, simulate_paths
-from tree import tree_price
+from american_options.black_scholes import put_price
+from american_options.lsm import exercise_boundary, fit_exercise_rule, price_american, simulate_paths
+from american_options.tree import tree_price
 
 NAVY, TEAL, ORANGE, RED, GREY = "#264653", "#2a9d8f", "#f4a261", "#e76f51", "#8d99ae"
 
@@ -79,5 +81,5 @@ for ax in (left, right):
     ax.grid(alpha=0.25)
 
 fig.tight_layout()
-fig.savefig("lsm.png", dpi=130)
+fig.savefig(Path(__file__).resolve().parents[1] / "figures" / "lsm.png", dpi=130)
 print(f"tree {bermudan:.4f}  last in-sample {ins[-1]}  last out-of-sample {oos[-1]}")

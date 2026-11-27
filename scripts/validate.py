@@ -1,15 +1,15 @@
 """The 20 put cases of the original paper, priced by LSM and by the tree.
 
-    python validate.py    prints the validation table of the README
+    python scripts/validate.py    prints the validation table of the README
 
 K = 40, r = 6%, 50 exercise dates per year, 100,000 paths, degree 3 power basis.
 """
 
 import numpy as np
 
-from black_scholes import put_price
-from lsm import price_american
-from tree import tree_price
+from american_options.black_scholes import put_price
+from american_options.lsm import price_american
+from american_options.tree import tree_price
 
 K, R = 40.0, 0.06
 

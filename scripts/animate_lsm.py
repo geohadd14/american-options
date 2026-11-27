@@ -1,6 +1,6 @@
 """The backward pass as an animation, one frame per exercise date.
 
-    python animate_lsm.py    writes lsm_backward.gif
+    python scripts/animate_lsm.py    writes figures/lsm_backward.gif
 
 Each frame is one date, walking back from expiry: the dots are what holding on
 actually paid on each in-the-money path, the dark curve is the regression through
@@ -9,6 +9,8 @@ curve, the put is exercised. Same loop as fit_exercise_rule, kept here with the
 frames recorded.
 """
 
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -16,7 +18,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
-from lsm import basis, payoff, simulate_paths
+from american_options.lsm import basis, payoff, simulate_paths
 
 NAVY, TEAL, ORANGE, RED, SAND = "#264653", "#2a9d8f", "#f4a261", "#e76f51", "#e9c46a"
 
@@ -76,4 +78,4 @@ def draw(frame):
 
 
 anim = FuncAnimation(fig, draw, frames=frames)
-anim.save("lsm_backward.gif", writer=PillowWriter(fps=4), dpi=90)
+anim.save(Path(__file__).resolve().parents[1] / "figures" / "lsm_backward.gif", writer=PillowWriter(fps=4), dpi=90)
