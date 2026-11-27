@@ -171,3 +171,7 @@ res.out_of_sample.price      # about 4.47
 
 Longstaff, F. and Schwartz, E. (2001), Valuing American Options by Simulation: A
 Simple Least-Squares Approach, Review of Financial Studies 14(1).
+
+---
+
+Author: Georges Al Haddad
